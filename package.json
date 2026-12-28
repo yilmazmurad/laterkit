@@ -1,0 +1,77 @@
+{
+  "name": "laterkit",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript toolkit for the fetchLater() deferred fetch API, with keepalive/sendBeacon fallbacks and a beacon queue.",
+  "keywords": [
+    "fetchLater",
+    "fetch-later",
+    "deferred-fetch",
+    "beacon",
+    "analytics",
+    "sendBeacon",
+    "keepalive"
+  ],
+  "homepage": "https://github.com/yilmazmurad/laterkit#readme",
+  "bugs": {
+    "url": "https://github.com/yilmazmurad/laterkit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yilmazmurad/laterkit.git"
+  },
+  "license": "MIT",
+  "author": "Murat Yılmaz",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/dom": "^10.4.0",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "jsdom": "^27.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.78.0",
+    "vitest": "^5.1.2"
+  }
+}
